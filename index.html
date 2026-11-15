@@ -4,9 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kanon-Quartett</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Titan+One&display=swap" rel="stylesheet">
 <style>
+  /* Schriften lokal (assets/fonts, SIL OFL 1.1) statt von Google Fonts:
+     so werden keine Besucher-IPs an Google uebertragen */
+  @font-face{
+    font-family:'Alfa Slab One'; font-style:normal; font-weight:400; font-display:swap;
+    src:url(assets/fonts/alfa-slab-one-latin-ext.woff2) format('woff2');
+    unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face{
+    font-family:'Alfa Slab One'; font-style:normal; font-weight:400; font-display:swap;
+    src:url(assets/fonts/alfa-slab-one-latin.woff2) format('woff2');
+    unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face{
+    font-family:'Titan One'; font-style:normal; font-weight:400; font-display:swap;
+    src:url(assets/fonts/titan-one-latin-ext.woff2) format('woff2');
+    unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face{
+    font-family:'Titan One'; font-style:normal; font-weight:400; font-display:swap;
+    src:url(assets/fonts/titan-one-latin.woff2) format('woff2');
+    unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
   :root{
     /* Logo-Farben: fest, aendern sich nicht mit dem Karten-Theme */
     --logo-c1:#ef7130;
@@ -113,6 +134,8 @@
     text-align:center;
   }
   .wordart-logo-inline{
+    margin:0;
+    font-weight:400;
     font-family:'Alfa Slab One', serif;
     font-size:clamp(2rem, 8vw, 5.2rem);
     white-space:nowrap;
@@ -204,6 +227,39 @@
   .flip-card.flipped .flip-back{
     visibility:visible;
   }
+  /* Tastatur/Screenreader: unsichtbarer Knopf je Karte (per Skript unten eingefuegt),
+     erscheint erst beim Ansteuern mit der Tab-Taste unten auf der Karte */
+  .flip-toggle{
+    position:absolute;
+    left:50%;
+    bottom:10px;
+    z-index:5;
+    transform:translateX(-50%);
+    padding:0.3rem 0.8rem;
+    border:none;
+    border-radius:999px;
+    background:var(--logo-ink);
+    color:#fff8ec;
+    font-family:'Titan One', cursive;
+    font-size:0.6rem;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    cursor:pointer;
+    clip-path:inset(50%);
+  }
+  .flip-toggle:focus-visible{
+    clip-path:none;
+    outline:2px solid var(--logo-ink);
+    outline-offset:2px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      transition-duration:0.01ms !important;
+      transition-delay:0s !important;
+      animation-duration:0.01ms !important;
+      scroll-behavior:auto !important;
+    }
+  }
 
   .deck-button{ transition:transform 0.2s ease, box-shadow 0.15s ease; }
   .deck-button.tilt-1{ transform:rotate(1.6deg); }
@@ -256,7 +312,7 @@
     z-index:2;
     font-size:6px;
     letter-spacing:0.03em;
-    color:#a09a8c;
+    color:#756f60;
   }
 
   /* ---- Kartenrueckseite: fertiges Bild pro Deck (scripts/export_card_backs.py) ---- */
@@ -408,16 +464,16 @@
   }
 
   /* ---- Deck-Signature-Farben ---- */
-  .deck-authors{ --accent:#ef7130; --ink:#a14617; --ink-soft:#c97a4a; --rule:#f5e2d2; }
+  .deck-authors{ --accent:#ef7130; --ink:#a14617; --ink-soft:#95542c; --rule:#f5e2d2; }
   .deck-top32{ --accent:#ce33b4; --ink:#8b2379; --ink-soft:#ad2b97; --rule:#f6e3f0; }
-  .deck-20th{ --accent:#5b9bd8; --ink:#235d95; --ink-soft:#4f84b8; --rule:#dce8f2; }
+  .deck-20th{ --accent:#5b9bd8; --ink:#235d95; --ink-soft:#3c6995; --rule:#dce8f2; }
 
   /* ---- Download-Button ---- */
   .deck-button{
     display:inline-block;
     margin-top:0.8rem;
     padding:0.55rem 1.25rem;
-    background:var(--accent);
+    background:var(--ink, var(--logo-ink));
     color:#fff8ec;
     font-family:'Titan One', cursive;
     font-size:0.68rem;
@@ -473,6 +529,24 @@
     margin:0 auto;
   }
 
+  /* ---- Impressum: unauffaellig ganz unten, kein Abschnitt in der Navigation ---- */
+  .site-footer{
+    max-width:640px;
+    margin:0 auto;
+    padding:2rem 1.5rem 2.5rem;
+    border-top:1px solid #d8d3c4;
+    font-size:0.72rem;
+    line-height:1.5;
+    color:#69655b;
+  }
+  .site-footer summary{
+    cursor:pointer;
+    font-weight:bold;
+    width:max-content;
+  }
+  .site-footer p{ margin:0.4rem 0 0.5rem; }
+  .site-footer a{ color:inherit; }
+
   /* ---- Decks-Sektion: komplette, abgedruckte Kartensaetze ---- */
   #decks{ max-width:none; padding-bottom:5rem; }
   #decks > h2{ margin-bottom:0.4rem; }
@@ -497,7 +571,7 @@
   }
   .deck-full.placeholder{
     text-align:center;
-    color:#8a8578;
+    color:#69655b;
     font-size:0.9rem;
     padding-bottom:2.5rem;
   }
@@ -635,7 +709,7 @@
 </nav>
 
 <section class="hero" id="start">
-  <div class="wordart-logo-inline"><span class="fill">Kanon-</span><span class="hollow">Quartett</span></div>
+  <h1 class="wordart-logo-inline"><span class="fill">Kanon-</span><span class="hollow">Quartett</span></h1>
 
   <div class="decks-teaser">
 
@@ -651,7 +725,7 @@
               <div class="photo">
                 <img src="assets/img/deck2_authors/cards/05_droste-hulshoff-annette-von.jpg" alt="Annette von Droste-Hülshoff">
               </div>
-              <h2 class="title">Annette von Droste-Hülshoff</h2>
+              <p class="title">Annette von Droste-Hülshoff</p>
               <hr>
               <ul class="stats">
                 <li><span>Kanonizitätsscore</span><b>70</b></li>
@@ -686,7 +760,7 @@
               <div class="photo">
                 <img src="assets/img/deck1_top32/cards/01_goethe-johann-wolfgang-von.jpg" alt="Johann Wolfgang von Goethe">
               </div>
-              <h2 class="title">Johann Wolfgang von Goethe</h2>
+              <p class="title">Johann Wolfgang von Goethe</p>
               <hr>
               <ul class="stats">
                 <li><span>Kanonizitätsscore</span><b>1.000</b></li>
@@ -721,7 +795,7 @@
               <div class="photo">
                 <img src="assets/img/deck3_20th/cards/03_bachmann-ingeborg.jpg" alt="Ingeborg Bachmann">
               </div>
-              <h2 class="title">Ingeborg Bachmann</h2>
+              <p class="title">Ingeborg Bachmann</p>
               <hr>
               <ul class="stats">
                 <li><span>Kanonizitätsscore</span><b>142</b></li>
@@ -778,7 +852,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/01_bachmann-ingeborg.jpg" alt="Ingeborg Bachmann">
         </div>
-        <h2 class="title">Ingeborg Bachmann</h2>
+        <h4 class="title">Ingeborg Bachmann</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>142</b></li>
@@ -800,7 +874,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/02_wolf-christa.jpg" alt="Christa Wolf">
         </div>
-        <h2 class="title">Christa Wolf</h2>
+        <h4 class="title">Christa Wolf</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>126</b></li>
@@ -822,7 +896,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/03_jelinek-elfriede.jpg" alt="Elfriede Jelinek">
         </div>
-        <h2 class="title">Elfriede Jelinek</h2>
+        <h4 class="title">Elfriede Jelinek</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>104</b></li>
@@ -844,7 +918,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/04_seghers-anna.jpg" alt="Anna Seghers">
         </div>
-        <h2 class="title">Anna Seghers</h2>
+        <h4 class="title">Anna Seghers</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>86</b></li>
@@ -866,7 +940,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/05_droste-hulshoff-annette-von.jpg" alt="Annette von Droste-Hülshoff">
         </div>
-        <h2 class="title">Annette von Droste-Hülshoff</h2>
+        <h4 class="title">Annette von Droste-Hülshoff</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>70</b></li>
@@ -888,7 +962,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/06_lasker-schuler-else.jpg" alt="Else Lasker-Schüler">
         </div>
-        <h2 class="title">Else Lasker-Schüler</h2>
+        <h4 class="title">Else Lasker-Schüler</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>68</b></li>
@@ -910,7 +984,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/07_muller-herta.jpg" alt="Herta Müller">
         </div>
-        <h2 class="title">Herta Müller</h2>
+        <h4 class="title">Herta Müller</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>57</b></li>
@@ -932,7 +1006,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/08_la-roche-sophie-von.jpg" alt="Sophie von La Roche">
         </div>
-        <h2 class="title">Sophie von La Roche</h2>
+        <h4 class="title">Sophie von La Roche</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>50</b></li>
@@ -954,7 +1028,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/09_arnim-bettina-von.jpg" alt="Bettina von Arnim">
         </div>
-        <h2 class="title">Bettina von Arnim</h2>
+        <h4 class="title">Bettina von Arnim</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>40</b></li>
@@ -976,7 +1050,7 @@
         <div class="photo">
           <div class="photo-placeholder">Bild folgt</div>
         </div>
-        <h2 class="title">Marieluise Fleißer</h2>
+        <h4 class="title">Marieluise Fleißer</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>38</b></li>
@@ -998,7 +1072,7 @@
         <div class="photo">
           <div class="photo-placeholder">Bild folgt</div>
         </div>
-        <h2 class="title">Ilse Aichinger</h2>
+        <h4 class="title">Ilse Aichinger</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>37</b></li>
@@ -1020,7 +1094,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/12_ebner-eschenbach-marie-von.jpg" alt="Marie von Ebner-Eschenbach">
         </div>
-        <h2 class="title">Marie von Ebner-Eschenbach</h2>
+        <h4 class="title">Marie von Ebner-Eschenbach</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>34</b></li>
@@ -1042,7 +1116,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/13_mayrocker-friederike.jpg" alt="Friederike Mayröcker">
         </div>
-        <h2 class="title">Friederike Mayröcker</h2>
+        <h4 class="title">Friederike Mayröcker</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>34</b></li>
@@ -1064,7 +1138,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/14_gottsched-luise-adelgunde-victorie.jpg" alt="Luise Adelgunde Victorie Gottsched">
         </div>
-        <h2 class="title">Luise Adelgunde Victorie Gottsched</h2>
+        <h4 class="title">Luise Adelgunde Victorie Gottsched</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>28</b></li>
@@ -1086,7 +1160,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/15_gunderode-karoline-von.jpg" alt="Karoline von Günderrode">
         </div>
-        <h2 class="title">Karoline von Günderrode</h2>
+        <h4 class="title">Karoline von Günderrode</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>25</b></li>
@@ -1108,7 +1182,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/16_greiffenberg-catharina-regina-von.jpg" alt="Catharina Regina von Greiffenberg">
         </div>
-        <h2 class="title">Catharina Regina von Greiffenberg</h2>
+        <h4 class="title">Catharina Regina von Greiffenberg</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>23</b></li>
@@ -1130,7 +1204,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/17_varnhagen-rahel.jpg" alt="Rahel Varnhagen von Ense">
         </div>
-        <h2 class="title">Rahel Varnhagen von Ense</h2>
+        <h4 class="title">Rahel Varnhagen von Ense</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>23</b></li>
@@ -1152,7 +1226,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/18_keun-irmgard.jpg" alt="Irmgard Keun">
         </div>
-        <h2 class="title">Irmgard Keun</h2>
+        <h4 class="title">Irmgard Keun</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>22</b></li>
@@ -1174,7 +1248,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/19_kluger-ruth.jpg" alt="Ruth Klüger">
         </div>
-        <h2 class="title">Ruth Klüger</h2>
+        <h4 class="title">Ruth Klüger</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>22</b></li>
@@ -1196,7 +1270,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/20_ozdamar-emine-sevgi.jpg" alt="Emine Sevgi Özdamar">
         </div>
-        <h2 class="title">Emine Sevgi Özdamar</h2>
+        <h4 class="title">Emine Sevgi Özdamar</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>20</b></li>
@@ -1218,7 +1292,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/21_sachs-nelly.jpg" alt="Nelly Sachs">
         </div>
-        <h2 class="title">Nelly Sachs</h2>
+        <h4 class="title">Nelly Sachs</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>16</b></li>
@@ -1240,7 +1314,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/22_maron-monika.jpg" alt="Monika Maron">
         </div>
-        <h2 class="title">Monika Maron</h2>
+        <h4 class="title">Monika Maron</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>16</b></li>
@@ -1262,7 +1336,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/23_roggla-kathrin.jpg" alt="Kathrin Röggla">
         </div>
-        <h2 class="title">Kathrin Röggla</h2>
+        <h4 class="title">Kathrin Röggla</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>15</b></li>
@@ -1284,7 +1358,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/24_zeh-juli.jpg" alt="Juli Zeh">
         </div>
-        <h2 class="title">Juli Zeh</h2>
+        <h4 class="title">Juli Zeh</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>13</b></li>
@@ -1306,7 +1380,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/25_kronauer-brigitte.jpg" alt="Brigitte Kronauer">
         </div>
-        <h2 class="title">Brigitte Kronauer</h2>
+        <h4 class="title">Brigitte Kronauer</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>13</b></li>
@@ -1328,7 +1402,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/26_tawada-yoko.jpg" alt="Yōko Tawada">
         </div>
-        <h2 class="title">Yōko Tawada</h2>
+        <h4 class="title">Yōko Tawada</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>13</b></li>
@@ -1350,7 +1424,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/27_auslander-rose.jpg" alt="Rose Ausländer">
         </div>
-        <h2 class="title">Rose Ausländer</h2>
+        <h4 class="title">Rose Ausländer</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>12</b></li>
@@ -1372,7 +1446,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/28_andreas-salome-lou.jpg" alt="Lou Andreas-Salomé">
         </div>
-        <h2 class="title">Lou Andreas-Salomé</h2>
+        <h4 class="title">Lou Andreas-Salomé</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>12</b></li>
@@ -1394,7 +1468,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/29_kaleko-mascha.jpg" alt="Mascha Kaléko">
         </div>
-        <h2 class="title">Mascha Kaléko</h2>
+        <h4 class="title">Mascha Kaléko</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>12</b></li>
@@ -1416,7 +1490,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/30_kaschnitz-marie-luise.jpg" alt="Marie Luise Kaschnitz">
         </div>
-        <h2 class="title">Marie Luise Kaschnitz</h2>
+        <h4 class="title">Marie Luise Kaschnitz</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>10</b></li>
@@ -1438,7 +1512,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/31_le-fort-gertrud-von.jpg" alt="Gertrud von le Fort">
         </div>
-        <h2 class="title">Gertrud von le Fort</h2>
+        <h4 class="title">Gertrud von le Fort</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>10</b></li>
@@ -1460,7 +1534,7 @@
         <div class="photo">
           <img src="assets/img/deck2_authors/cards/32_schlegel-dorothea-von.jpg" alt="Dorothea Schlegel">
         </div>
-        <h2 class="title">Dorothea Schlegel</h2>
+        <h4 class="title">Dorothea Schlegel</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>10</b></li>
@@ -1488,7 +1562,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/01_goethe-johann-wolfgang-von.jpg" alt="Johann Wolfgang von Goethe">
         </div>
-        <h2 class="title">Johann Wolfgang von Goethe</h2>
+        <h4 class="title">Johann Wolfgang von Goethe</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>1.000</b></li>
@@ -1510,7 +1584,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/02_schiller-friedrich.jpg" alt="Friedrich Schiller">
         </div>
-        <h2 class="title">Friedrich Schiller</h2>
+        <h4 class="title">Friedrich Schiller</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>535</b></li>
@@ -1532,7 +1606,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/03_kleist-heinrich-von.jpg" alt="Heinrich von Kleist">
         </div>
-        <h2 class="title">Heinrich von Kleist</h2>
+        <h4 class="title">Heinrich von Kleist</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>433</b></li>
@@ -1554,7 +1628,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/04_brecht-bertolt.jpg" alt="Bertolt Brecht">
         </div>
-        <h2 class="title">Bertolt Brecht</h2>
+        <h4 class="title">Bertolt Brecht</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>414</b></li>
@@ -1576,7 +1650,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/05_mann-thomas.jpg" alt="Thomas Mann">
         </div>
-        <h2 class="title">Thomas Mann</h2>
+        <h4 class="title">Thomas Mann</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>322</b></li>
@@ -1598,7 +1672,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/06_kafka-franz.jpg" alt="Franz Kafka">
         </div>
-        <h2 class="title">Franz Kafka</h2>
+        <h4 class="title">Franz Kafka</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>313</b></li>
@@ -1620,7 +1694,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/07_lessing-gotthold-ephraim.jpg" alt="Gotthold Ephraim Lessing">
         </div>
-        <h2 class="title">Gotthold Ephraim Lessing</h2>
+        <h4 class="title">Gotthold Ephraim Lessing</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>311</b></li>
@@ -1642,7 +1716,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/08_hoffmann-e-t-a.jpg" alt="E. T. A. Hoffmann">
         </div>
-        <h2 class="title">E. T. A. Hoffmann</h2>
+        <h4 class="title">E. T. A. Hoffmann</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>293</b></li>
@@ -1664,7 +1738,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/09_heine-heinrich.jpg" alt="Heinrich Heine">
         </div>
-        <h2 class="title">Heinrich Heine</h2>
+        <h4 class="title">Heinrich Heine</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>267</b></li>
@@ -1686,7 +1760,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/10_hofmannsthal-hugo-von.jpg" alt="Hugo von Hofmannsthal">
         </div>
-        <h2 class="title">Hugo von Hofmannsthal</h2>
+        <h4 class="title">Hugo von Hofmannsthal</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>222</b></li>
@@ -1708,7 +1782,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/11_fontane-theodor.jpg" alt="Theodor Fontane">
         </div>
-        <h2 class="title">Theodor Fontane</h2>
+        <h4 class="title">Theodor Fontane</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>218</b></li>
@@ -1730,7 +1804,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/12_holderlin-friedrich.jpg" alt="Friedrich Hölderlin">
         </div>
-        <h2 class="title">Friedrich Hölderlin</h2>
+        <h4 class="title">Friedrich Hölderlin</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>204</b></li>
@@ -1752,7 +1826,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/13_rilke-rainer-maria.jpg" alt="Rainer Maria Rilke">
         </div>
-        <h2 class="title">Rainer Maria Rilke</h2>
+        <h4 class="title">Rainer Maria Rilke</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>187</b></li>
@@ -1774,7 +1848,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/14_grass-gunter.jpg" alt="Günter Grass">
         </div>
-        <h2 class="title">Günter Grass</h2>
+        <h4 class="title">Günter Grass</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>180</b></li>
@@ -1796,7 +1870,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/15_buchner-georg.jpg" alt="Georg Büchner">
         </div>
-        <h2 class="title">Georg Büchner</h2>
+        <h4 class="title">Georg Büchner</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>178</b></li>
@@ -1818,7 +1892,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/16_stifter-adalbert.jpg" alt="Adalbert Stifter">
         </div>
-        <h2 class="title">Adalbert Stifter</h2>
+        <h4 class="title">Adalbert Stifter</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>171</b></li>
@@ -1840,7 +1914,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/17_hauptmann-gerhart.jpg" alt="Gerhart Hauptmann">
         </div>
-        <h2 class="title">Gerhart Hauptmann</h2>
+        <h4 class="title">Gerhart Hauptmann</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>168</b></li>
@@ -1862,7 +1936,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/18_handke-peter.jpg" alt="Peter Handke">
         </div>
-        <h2 class="title">Peter Handke</h2>
+        <h4 class="title">Peter Handke</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>160</b></li>
@@ -1884,7 +1958,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/19_tieck-ludwig.jpg" alt="Ludwig Tieck">
         </div>
-        <h2 class="title">Ludwig Tieck</h2>
+        <h4 class="title">Ludwig Tieck</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>160</b></li>
@@ -1906,7 +1980,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/20_eichendorff-joseph-von.jpg" alt="Joseph von Eichendorff">
         </div>
-        <h2 class="title">Joseph von Eichendorff</h2>
+        <h4 class="title">Joseph von Eichendorff</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>155</b></li>
@@ -1928,7 +2002,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/21_nietzsche-friedrich.jpg" alt="Friedrich Nietzsche">
         </div>
-        <h2 class="title">Friedrich Nietzsche</h2>
+        <h4 class="title">Friedrich Nietzsche</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>149</b></li>
@@ -1950,7 +2024,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/22_jean-paul.jpg" alt="Jean Paul">
         </div>
-        <h2 class="title">Jean Paul</h2>
+        <h4 class="title">Jean Paul</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>143</b></li>
@@ -1972,7 +2046,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/23_bachmann-ingeborg.jpg" alt="Ingeborg Bachmann">
         </div>
-        <h2 class="title">Ingeborg Bachmann</h2>
+        <h4 class="title">Ingeborg Bachmann</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>142</b></li>
@@ -1994,7 +2068,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/24_gryphius-andreas.jpg" alt="Andreas Gryphius">
         </div>
-        <h2 class="title">Andreas Gryphius</h2>
+        <h4 class="title">Andreas Gryphius</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>141</b></li>
@@ -2016,7 +2090,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/25_musil-robert.jpg" alt="Robert Musil">
         </div>
-        <h2 class="title">Robert Musil</h2>
+        <h4 class="title">Robert Musil</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>140</b></li>
@@ -2038,7 +2112,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/26_doblin-alfred.jpg" alt="Alfred Döblin">
         </div>
-        <h2 class="title">Alfred Döblin</h2>
+        <h4 class="title">Alfred Döblin</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>140</b></li>
@@ -2060,7 +2134,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/27_schnitzler-arthur.jpg" alt="Arthur Schnitzler">
         </div>
-        <h2 class="title">Arthur Schnitzler</h2>
+        <h4 class="title">Arthur Schnitzler</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>139</b></li>
@@ -2082,7 +2156,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/28_wieland-christoph-martin.jpg" alt="Christoph Martin Wieland">
         </div>
-        <h2 class="title">Christoph Martin Wieland</h2>
+        <h4 class="title">Christoph Martin Wieland</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>136</b></li>
@@ -2104,7 +2178,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/29_benn-gottfried.jpg" alt="Gottfried Benn">
         </div>
-        <h2 class="title">Gottfried Benn</h2>
+        <h4 class="title">Gottfried Benn</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>127</b></li>
@@ -2126,7 +2200,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/30_wolf-christa.jpg" alt="Christa Wolf">
         </div>
-        <h2 class="title">Christa Wolf</h2>
+        <h4 class="title">Christa Wolf</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>126</b></li>
@@ -2148,7 +2222,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/31_herder-johann-gottfried-von.jpg" alt="Johann Gottfried Herder">
         </div>
-        <h2 class="title">Johann Gottfried Herder</h2>
+        <h4 class="title">Johann Gottfried Herder</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>125</b></li>
@@ -2170,7 +2244,7 @@
         <div class="photo">
           <img src="assets/img/deck1_top32/cards/32_keller-gottfried.jpg" alt="Gottfried Keller">
         </div>
-        <h2 class="title">Gottfried Keller</h2>
+        <h4 class="title">Gottfried Keller</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>119</b></li>
@@ -2198,7 +2272,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/01_grass-gunter.jpg" alt="Günter Grass">
         </div>
-        <h2 class="title">Günter Grass</h2>
+        <h4 class="title">Günter Grass</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>180</b></li>
@@ -2220,7 +2294,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/02_handke-peter.jpg" alt="Peter Handke">
         </div>
-        <h2 class="title">Peter Handke</h2>
+        <h4 class="title">Peter Handke</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>160</b></li>
@@ -2242,7 +2316,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/03_bachmann-ingeborg.jpg" alt="Ingeborg Bachmann">
         </div>
-        <h2 class="title">Ingeborg Bachmann</h2>
+        <h4 class="title">Ingeborg Bachmann</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>142</b></li>
@@ -2264,7 +2338,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/04_wolf-christa.jpg" alt="Christa Wolf">
         </div>
-        <h2 class="title">Christa Wolf</h2>
+        <h4 class="title">Christa Wolf</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>126</b></li>
@@ -2286,7 +2360,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/05_jelinek-elfriede.jpg" alt="Elfriede Jelinek">
         </div>
-        <h2 class="title">Elfriede Jelinek</h2>
+        <h4 class="title">Elfriede Jelinek</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>104</b></li>
@@ -2308,7 +2382,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/06_bernhard-thomas.jpg" alt="Thomas Bernhard">
         </div>
-        <h2 class="title">Thomas Bernhard</h2>
+        <h4 class="title">Thomas Bernhard</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>96</b></li>
@@ -2330,7 +2404,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/07_boll-heinrich.jpg" alt="Heinrich Böll">
         </div>
-        <h2 class="title">Heinrich Böll</h2>
+        <h4 class="title">Heinrich Böll</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>92</b></li>
@@ -2352,7 +2426,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/08_johnson-uwe.jpg" alt="Uwe Johnson">
         </div>
-        <h2 class="title">Uwe Johnson</h2>
+        <h4 class="title">Uwe Johnson</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>86</b></li>
@@ -2374,7 +2448,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/09_seghers-anna.jpg" alt="Anna Seghers">
         </div>
-        <h2 class="title">Anna Seghers</h2>
+        <h4 class="title">Anna Seghers</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>86</b></li>
@@ -2396,7 +2470,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/10_schmidt-arno.jpg" alt="Arno Schmidt">
         </div>
-        <h2 class="title">Arno Schmidt</h2>
+        <h4 class="title">Arno Schmidt</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>84</b></li>
@@ -2418,7 +2492,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/11_frisch-max.jpg" alt="Max Frisch">
         </div>
-        <h2 class="title">Max Frisch</h2>
+        <h4 class="title">Max Frisch</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>84</b></li>
@@ -2440,7 +2514,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/12_weiss-peter.jpg" alt="Peter Weiss">
         </div>
-        <h2 class="title">Peter Weiss</h2>
+        <h4 class="title">Peter Weiss</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>81</b></li>
@@ -2462,7 +2536,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/13_muller-heiner.jpg" alt="Heiner Müller">
         </div>
-        <h2 class="title">Heiner Müller</h2>
+        <h4 class="title">Heiner Müller</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>76</b></li>
@@ -2484,7 +2558,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/14_celan-paul.jpg" alt="Paul Celan">
         </div>
-        <h2 class="title">Paul Celan</h2>
+        <h4 class="title">Paul Celan</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>71</b></li>
@@ -2506,7 +2580,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/15_durrenmatt-friedrich.jpg" alt="Friedrich Dürrenmatt">
         </div>
-        <h2 class="title">Friedrich Dürrenmatt</h2>
+        <h4 class="title">Friedrich Dürrenmatt</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>65</b></li>
@@ -2528,7 +2602,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/16_strau-botho.jpg" alt="Botho Strauß">
         </div>
-        <h2 class="title">Botho Strauß</h2>
+        <h4 class="title">Botho Strauß</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>62</b></li>
@@ -2550,7 +2624,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/17_muller-herta.jpg" alt="Herta Müller">
         </div>
-        <h2 class="title">Herta Müller</h2>
+        <h4 class="title">Herta Müller</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>57</b></li>
@@ -2572,7 +2646,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/18_horvath-odon-von.jpg" alt="Ödön von Horváth">
         </div>
-        <h2 class="title">Ödön von Horváth</h2>
+        <h4 class="title">Ödön von Horváth</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>55</b></li>
@@ -2594,7 +2668,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/19_jandl-ernst.jpg" alt="Ernst Jandl">
         </div>
-        <h2 class="title">Ernst Jandl</h2>
+        <h4 class="title">Ernst Jandl</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>46</b></li>
@@ -2616,7 +2690,7 @@
         <div class="photo">
           <div class="photo-placeholder">Bild folgt</div>
         </div>
-        <h2 class="title">Wolfgang Koeppen</h2>
+        <h4 class="title">Wolfgang Koeppen</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>45</b></li>
@@ -2638,7 +2712,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/21_enzensberger-hans-magnus.jpg" alt="Hans Magnus Enzensberger">
         </div>
-        <h2 class="title">Hans Magnus Enzensberger</h2>
+        <h4 class="title">Hans Magnus Enzensberger</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>45</b></li>
@@ -2660,7 +2734,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/22_mann-klaus.jpg" alt="Klaus Mann">
         </div>
-        <h2 class="title">Klaus Mann</h2>
+        <h4 class="title">Klaus Mann</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>43</b></li>
@@ -2682,7 +2756,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/23_walser-martin.jpg" alt="Martin Walser">
         </div>
-        <h2 class="title">Martin Walser</h2>
+        <h4 class="title">Martin Walser</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>42</b></li>
@@ -2704,7 +2778,7 @@
         <div class="photo">
           <div class="photo-placeholder">Bild folgt</div>
         </div>
-        <h2 class="title">Marieluise Fleißer</h2>
+        <h4 class="title">Marieluise Fleißer</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>38</b></li>
@@ -2726,7 +2800,7 @@
         <div class="photo">
           <div class="photo-placeholder">Bild folgt</div>
         </div>
-        <h2 class="title">Ilse Aichinger</h2>
+        <h4 class="title">Ilse Aichinger</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>37</b></li>
@@ -2748,7 +2822,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/26_kracht-christian.jpg" alt="Christian Kracht">
         </div>
-        <h2 class="title">Christian Kracht</h2>
+        <h4 class="title">Christian Kracht</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>36</b></li>
@@ -2770,7 +2844,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/27_brinkmann-rolf-dieter.jpg" alt="Rolf Dieter Brinkmann">
         </div>
-        <h2 class="title">Rolf Dieter Brinkmann</h2>
+        <h4 class="title">Rolf Dieter Brinkmann</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>34</b></li>
@@ -2792,7 +2866,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/28_mayrocker-friederike.jpg" alt="Friederike Mayröcker">
         </div>
-        <h2 class="title">Friederike Mayröcker</h2>
+        <h4 class="title">Friederike Mayröcker</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>34</b></li>
@@ -2814,7 +2888,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/29_kehlmann-daniel.jpg" alt="Daniel Kehlmann">
         </div>
-        <h2 class="title">Daniel Kehlmann</h2>
+        <h4 class="title">Daniel Kehlmann</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>32</b></li>
@@ -2836,7 +2910,7 @@
         <div class="photo">
           <div class="photo-placeholder">Bild folgt</div>
         </div>
-        <h2 class="title">Alfred Andersch</h2>
+        <h4 class="title">Alfred Andersch</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>31</b></li>
@@ -2858,7 +2932,7 @@
         <div class="photo">
           <img src="assets/img/deck3_20th/cards/31_borchert-wolfgang.jpg" alt="Wolfgang Borchert">
         </div>
-        <h2 class="title">Wolfgang Borchert</h2>
+        <h4 class="title">Wolfgang Borchert</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>31</b></li>
@@ -2880,7 +2954,7 @@
         <div class="photo">
           <div class="photo-placeholder">Bild folgt</div>
         </div>
-        <h2 class="title">W. G. Sebald</h2>
+        <h4 class="title">W. G. Sebald</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>30</b></li>
@@ -3309,6 +3383,27 @@
   <h2>About this</h2>
 </section>
 
+<footer class="site-footer" id="impressum">
+  <details>
+  <summary>Impressum</summary>
+  <p>Nicht-kommerzielles Projekt. Angaben gemäß § 18 Abs. 1 MStV:<br>
+    Agnes Hilger<br>
+    Julius-Maximilians-Universität Würzburg<br>
+    Lehrstuhl für Computerphilologie<br>
+    Campus Hubland Nord, Emil-Hilb-Weg 23 (Gebäude 23)<br>
+    97074 Würzburg<br>
+    E-Mail: <span class="js-mail" data-u="agnes.hilger" data-d="uni-wuerzburg.de">agnes.hilger (at) uni-wuerzburg.de</span></p>
+  </details>
+</footer>
+
+<script>
+/* E-Mail erst im Browser zusammensetzen, damit sie nicht im Klartext im HTML steht
+   (Schutz vor Adress-Sammlern); ohne JavaScript bleibt die "(at)"-Schreibweise stehen */
+document.querySelectorAll('.js-mail').forEach(function(el){
+  el.textContent = el.dataset.u + '@' + el.dataset.d;
+});
+</script>
+
 <script>
 /* Karten in den Decks zum Umdrehen: jede Karte bekommt die Rueckseite ihres Decks
    (gleiche Flip-Mechanik wie die Hero-Karten oben). Die Deck-Abschnitte selbst bleiben
@@ -3329,6 +3424,30 @@
       flip.querySelector('.flip-front').appendChild(card);
       flip.addEventListener('click', function(){ flip.classList.toggle('flipped'); });
     });
+  });
+})();
+
+/* Barrierefreiheit: jede Flip-Karte (oben und in den Decks) bekommt einen echten Knopf,
+   damit sie auch per Tastatur und Screenreader umgedreht werden kann */
+(function(){
+  document.querySelectorAll('.flip-card').forEach(function(flip){
+    var title = flip.querySelector('.title');
+    var name = title ? title.textContent.trim() : '';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'flip-toggle';
+    btn.textContent = 'Umdrehen';
+    btn.setAttribute('aria-label', 'Karte ' + name + ' umdrehen');
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();   /* sonst dreht der Klick-Handler der Karte gleich zurueck */
+      flip.classList.toggle('flipped');
+    });
+    flip.appendChild(btn);
+    /* Zustand auch bei Mausklick auf die Karte mitfuehren */
+    new MutationObserver(function(){
+      btn.setAttribute('aria-pressed', flip.classList.contains('flipped') ? 'true' : 'false');
+    }).observe(flip, { attributes:true, attributeFilter:['class'] });
   });
 })();
 </script>
