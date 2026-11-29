@@ -1,3 +1,3 @@
-# Kanon-Quartett — Website
+# Kanon-Quartett
 
 
