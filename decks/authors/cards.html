@@ -72,7 +72,7 @@
     z-index:2;
     font-size:6px;
     letter-spacing:0.03em;
-    color:#a09a8c;
+    color:#756f60;
   }
 
   .card-top{
@@ -204,8 +204,27 @@
     white-space:nowrap;
   }
 
+  /* Bildnachweis unten auf der Karte (seit 2026-11-29 statt eingebrannt im Bild) */
+  /* .card davor: schlaegt .content-section p (Schriftgroesse, Abstaende) in index.html */
+  .card .card-credit{
+    flex:0 0 auto;
+    margin:auto 0 0;
+    padding:3px 0 0;
+    text-align:left;  /* auch auf den zentrierten Hero-Karten */
+    font-size:5.2px;
+    line-height:1.3;
+    letter-spacing:0.01em;
+    color:#756f60;
+  }
+  .card .card-credit span{
+    display:block;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+
   /* Deck-Signature-Farben, wie in mockups/12-website-draft.html */
-  .deck-authors{ --accent:#ef7130; --ink:#a14617; --ink-soft:#c97a4a; --rule:#f5e2d2; }
+  .deck-authors{ --accent:#ef7130; --ink:#a14617; --ink-soft:#95542c; --rule:#f5e2d2; }
 
   @media print{
     .toolbar{ display:none; }
@@ -231,7 +250,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/01_bachmann-ingeborg.jpg" alt="Ingeborg Bachmann">
         </div>
-        <h2 class="title">Ingeborg Bachmann</h2>
+        <h4 class="title">Ingeborg Bachmann</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>142</b></li>
@@ -240,8 +259,8 @@
           <li><span>Wikipedia Pageviews</span><b>1.068.397</b></li>
           <li><span>Alter</span><b>47</b></li>
           <li><span>Geburtsjahr</span><b>1926</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>3</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Fritz Peyer · CC BY-SA 4.0</span><span>commons.wikimedia.org/?curid=183128110</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -253,7 +272,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/02_wolf-christa.jpg" alt="Christa Wolf">
         </div>
-        <h2 class="title">Christa Wolf</h2>
+        <h4 class="title">Christa Wolf</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>126</b></li>
@@ -262,8 +281,8 @@
           <li><span>Wikipedia Pageviews</span><b>364.333</b></li>
           <li><span>Alter</span><b>82</b></li>
           <li><span>Geburtsjahr</span><b>1929</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>4</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Bundesarchiv, Irene Eckleben · CC BY-SA 3.0 de</span><span>commons.wikimedia.org/?curid=5432331</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -275,7 +294,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/03_jelinek-elfriede.jpg" alt="Elfriede Jelinek">
         </div>
-        <h2 class="title">Elfriede Jelinek</h2>
+        <h4 class="title">Elfriede Jelinek</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>104</b></li>
@@ -284,8 +303,8 @@
           <li><span>Wikipedia Pageviews</span><b>612.006</b></li>
           <li><span>Alter</span><b>80</b></li>
           <li><span>Geburtsjahr</span><b>1946</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>5</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Ghuengsberg (Wikipedia) · CC BY-SA 3.0</span><span>commons.wikimedia.org/?curid=29392187</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -297,7 +316,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/04_seghers-anna.jpg" alt="Anna Seghers">
         </div>
-        <h2 class="title">Anna Seghers</h2>
+        <h4 class="title">Anna Seghers</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>86</b></li>
@@ -306,8 +325,8 @@
           <li><span>Wikipedia Pageviews</span><b>412.958</b></li>
           <li><span>Alter</span><b>83</b></li>
           <li><span>Geburtsjahr</span><b>1900</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>2</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Bundesarchiv, Christa Hochneder · CC BY-SA 3.0 de</span><span>commons.wikimedia.org/?curid=9582219</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -319,7 +338,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/05_droste-hulshoff-annette-von.jpg" alt="Annette von Droste-Hülshoff">
         </div>
-        <h2 class="title">Annette von Droste-Hülshoff</h2>
+        <h4 class="title">Annette von Droste-Hülshoff</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>70</b></li>
@@ -328,8 +347,8 @@
           <li><span>Wikipedia Pageviews</span><b>785.717</b></li>
           <li><span>Alter</span><b>51</b></li>
           <li><span>Geburtsjahr</span><b>1797</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>4</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Johann Sprick · Public domain</span><span>commons.wikimedia.org/?curid=213262</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -341,7 +360,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/06_lasker-schuler-else.jpg" alt="Else Lasker-Schüler">
         </div>
-        <h2 class="title">Else Lasker-Schüler</h2>
+        <h4 class="title">Else Lasker-Schüler</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>68</b></li>
@@ -350,8 +369,8 @@
           <li><span>Wikipedia Pageviews</span><b>427.913</b></li>
           <li><span>Alter</span><b>76</b></li>
           <li><span>Geburtsjahr</span><b>1869</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>6</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Urheber:in unbekannt · Public domain</span><span>commons.wikimedia.org/?curid=2761411</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -363,7 +382,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/07_muller-herta.jpg" alt="Herta Müller">
         </div>
-        <h2 class="title">Herta Müller</h2>
+        <h4 class="title">Herta Müller</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>57</b></li>
@@ -372,8 +391,8 @@
           <li><span>Wikipedia Pageviews</span><b>282.386</b></li>
           <li><span>Alter</span><b>73</b></li>
           <li><span>Geburtsjahr</span><b>1953</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>2</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Bernhard Holub · CC BY-SA 4.0</span><span>commons.wikimedia.org/?curid=179627899</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -385,7 +404,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/08_la-roche-sophie-von.jpg" alt="Sophie von La Roche">
         </div>
-        <h2 class="title">Sophie von La Roche</h2>
+        <h4 class="title">Sophie von La Roche</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>50</b></li>
@@ -394,8 +413,8 @@
           <li><span>Wikipedia Pageviews</span><b>107.911</b></li>
           <li><span>Alter</span><b>77</b></li>
           <li><span>Geburtsjahr</span><b>1730</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>1</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Georg Oswald May · Public domain</span><span>commons.wikimedia.org/?curid=22554833</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -407,7 +426,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/09_arnim-bettina-von.jpg" alt="Bettina von Arnim">
         </div>
-        <h2 class="title">Bettina von Arnim</h2>
+        <h4 class="title">Bettina von Arnim</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>40</b></li>
@@ -416,8 +435,8 @@
           <li><span>Wikipedia Pageviews</span><b>285.689</b></li>
           <li><span>Alter</span><b>74</b></li>
           <li><span>Geburtsjahr</span><b>1785</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>3</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Ludwig Emil Grimm · Public domain</span><span>commons.wikimedia.org/?curid=4348505</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -429,7 +448,7 @@
         <div class="photo">
           <div class="photo-placeholder">Bild folgt</div>
         </div>
-        <h2 class="title">Marieluise Fleißer</h2>
+        <h4 class="title">Marieluise Fleißer</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>38</b></li>
@@ -438,7 +457,6 @@
           <li><span>Wikipedia Pageviews</span><b>70.243</b></li>
           <li><span>Alter</span><b>73</b></li>
           <li><span>Geburtsjahr</span><b>1901</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>3</b></li>
         </ul>
       </div>
 
@@ -451,7 +469,7 @@
         <div class="photo">
           <div class="photo-placeholder">Bild folgt</div>
         </div>
-        <h2 class="title">Ilse Aichinger</h2>
+        <h4 class="title">Ilse Aichinger</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>37</b></li>
@@ -460,7 +478,6 @@
           <li><span>Wikipedia Pageviews</span><b>181.736</b></li>
           <li><span>Alter</span><b>95</b></li>
           <li><span>Geburtsjahr</span><b>1921</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>2</b></li>
         </ul>
       </div>
 
@@ -473,7 +490,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/12_ebner-eschenbach-marie-von.jpg" alt="Marie von Ebner-Eschenbach">
         </div>
-        <h2 class="title">Marie von Ebner-Eschenbach</h2>
+        <h4 class="title">Marie von Ebner-Eschenbach</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>34</b></li>
@@ -482,8 +499,8 @@
           <li><span>Wikipedia Pageviews</span><b>281.002</b></li>
           <li><span>Alter</span><b>86</b></li>
           <li><span>Geburtsjahr</span><b>1830</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>3</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Karl von Blaas · Public domain</span><span>commons.wikimedia.org/?curid=4587188</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -495,7 +512,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/13_mayrocker-friederike.jpg" alt="Friederike Mayröcker">
         </div>
-        <h2 class="title">Friederike Mayröcker</h2>
+        <h4 class="title">Friederike Mayröcker</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>34</b></li>
@@ -504,8 +521,8 @@
           <li><span>Wikipedia Pageviews</span><b>196.366</b></li>
           <li><span>Alter</span><b>97</b></li>
           <li><span>Geburtsjahr</span><b>1924</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>4</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Franz Johann Morgenbesser · CC BY-SA 2.0</span><span>commons.wikimedia.org/?curid=40713531</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -517,7 +534,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/14_gottsched-luise-adelgunde-victorie.jpg" alt="Luise Adelgunde Victorie Gottsched">
         </div>
-        <h2 class="title">Luise Adelgunde Victorie Gottsched</h2>
+        <h4 class="title">Luise Adelgunde Victorie Gottsched</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>28</b></li>
@@ -526,8 +543,8 @@
           <li><span>Wikipedia Pageviews</span><b>25.692</b></li>
           <li><span>Alter</span><b>49</b></li>
           <li><span>Geburtsjahr</span><b>1713</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>4</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Elias Gottlob Haussmann · Public domain</span><span>commons.wikimedia.org/?curid=1568339</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -539,7 +556,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/15_gunderode-karoline-von.jpg" alt="Karoline von Günderrode">
         </div>
-        <h2 class="title">Karoline von Günderrode</h2>
+        <h4 class="title">Karoline von Günderrode</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>25</b></li>
@@ -548,8 +565,8 @@
           <li><span>Wikipedia Pageviews</span><b>176.128</b></li>
           <li><span>Alter</span><b>26</b></li>
           <li><span>Geburtsjahr</span><b>1780</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>4</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Historisches Museum Frankfurt, Horst Ziegenfusz · CC BY-SA 4.0</span><span>commons.wikimedia.org/?curid=135079216</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -561,7 +578,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/16_greiffenberg-catharina-regina-von.jpg" alt="Catharina Regina von Greiffenberg">
         </div>
-        <h2 class="title">Catharina Regina von Greiffenberg</h2>
+        <h4 class="title">Catharina Regina von Greiffenberg</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>23</b></li>
@@ -570,8 +587,8 @@
           <li><span>Wikipedia Pageviews</span><b>21.422</b></li>
           <li><span>Alter</span><b>61</b></li>
           <li><span>Geburtsjahr</span><b>1633</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>1</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Urheber:in unbekannt · Public domain</span><span>commons.wikimedia.org/?curid=3339402</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -583,7 +600,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/17_varnhagen-rahel.jpg" alt="Rahel Varnhagen von Ense">
         </div>
-        <h2 class="title">Rahel Varnhagen von Ense</h2>
+        <h4 class="title">Rahel Varnhagen von Ense</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>23</b></li>
@@ -592,8 +609,8 @@
           <li><span>Wikipedia Pageviews</span><b>120.237</b></li>
           <li><span>Alter</span><b>62</b></li>
           <li><span>Geburtsjahr</span><b>1771</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>1</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Gottfried Küstner · Public domain</span><span>de.wikipedia.org/?curid=11530911</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -605,7 +622,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/18_keun-irmgard.jpg" alt="Irmgard Keun">
         </div>
-        <h2 class="title">Irmgard Keun</h2>
+        <h4 class="title">Irmgard Keun</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>22</b></li>
@@ -614,8 +631,8 @@
           <li><span>Wikipedia Pageviews</span><b>186.927</b></li>
           <li><span>Alter</span><b>77</b></li>
           <li><span>Geburtsjahr</span><b>1905</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>1</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Raimond Spekking · CC BY-SA 4.0</span><span>commons.wikimedia.org/?curid=94534141</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -627,7 +644,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/19_kluger-ruth.jpg" alt="Ruth Klüger">
         </div>
-        <h2 class="title">Ruth Klüger</h2>
+        <h4 class="title">Ruth Klüger</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>22</b></li>
@@ -636,8 +653,8 @@
           <li><span>Wikipedia Pageviews</span><b>125.724</b></li>
           <li><span>Alter</span><b>89</b></li>
           <li><span>Geburtsjahr</span><b>1931</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>5</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Amrei-Marie · CC BY-SA 4.0</span><span>commons.wikimedia.org/?curid=53782089</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -649,7 +666,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/20_ozdamar-emine-sevgi.jpg" alt="Emine Sevgi Özdamar">
         </div>
-        <h2 class="title">Emine Sevgi Özdamar</h2>
+        <h4 class="title">Emine Sevgi Özdamar</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>20</b></li>
@@ -658,8 +675,8 @@
           <li><span>Wikipedia Pageviews</span><b>124.427</b></li>
           <li><span>Alter</span><b>80</b></li>
           <li><span>Geburtsjahr</span><b>1946</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>6</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Amrei-Marie · CC BY-SA 4.0</span><span>commons.wikimedia.org/?curid=112444037</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -671,7 +688,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/21_sachs-nelly.jpg" alt="Nelly Sachs">
         </div>
-        <h2 class="title">Nelly Sachs</h2>
+        <h4 class="title">Nelly Sachs</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>16</b></li>
@@ -680,8 +697,8 @@
           <li><span>Wikipedia Pageviews</span><b>213.615</b></li>
           <li><span>Alter</span><b>79</b></li>
           <li><span>Geburtsjahr</span><b>1891</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>3</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Urheber:in unbekannt · Public domain</span><span>commons.wikimedia.org/?curid=139403220</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -693,7 +710,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/22_maron-monika.jpg" alt="Monika Maron">
         </div>
-        <h2 class="title">Monika Maron</h2>
+        <h4 class="title">Monika Maron</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>16</b></li>
@@ -702,8 +719,8 @@
           <li><span>Wikipedia Pageviews</span><b>218.858</b></li>
           <li><span>Alter</span><b>85</b></li>
           <li><span>Geburtsjahr</span><b>1941</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>2</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Elena Ternovaja · CC BY-SA 3.0</span><span>commons.wikimedia.org/?curid=139768712</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -715,7 +732,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/23_roggla-kathrin.jpg" alt="Kathrin Röggla">
         </div>
-        <h2 class="title">Kathrin Röggla</h2>
+        <h4 class="title">Kathrin Röggla</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>15</b></li>
@@ -724,8 +741,8 @@
           <li><span>Wikipedia Pageviews</span><b>35.182</b></li>
           <li><span>Alter</span><b>55</b></li>
           <li><span>Geburtsjahr</span><b>1971</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>2</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Amrei-Marie · CC BY-SA 4.0</span><span>commons.wikimedia.org/?curid=136536280</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -737,7 +754,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/24_zeh-juli.jpg" alt="Juli Zeh">
         </div>
-        <h2 class="title">Juli Zeh</h2>
+        <h4 class="title">Juli Zeh</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>13</b></li>
@@ -746,8 +763,8 @@
           <li><span>Wikipedia Pageviews</span><b>1.925.653</b></li>
           <li><span>Alter</span><b>52</b></li>
           <li><span>Geburtsjahr</span><b>1974</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>4</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Sven Mandel · CC BY-SA 4.0</span><span>commons.wikimedia.org/?curid=73823104</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -759,7 +776,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/25_kronauer-brigitte.jpg" alt="Brigitte Kronauer">
         </div>
-        <h2 class="title">Brigitte Kronauer</h2>
+        <h4 class="title">Brigitte Kronauer</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>13</b></li>
@@ -768,8 +785,8 @@
           <li><span>Wikipedia Pageviews</span><b>37.604</b></li>
           <li><span>Alter</span><b>79</b></li>
           <li><span>Geburtsjahr</span><b>1940</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>2</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Blaues Sofa · CC BY 2.0</span><span>commons.wikimedia.org/?curid=60621867</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -781,7 +798,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/26_tawada-yoko.jpg" alt="Yōko Tawada">
         </div>
-        <h2 class="title">Yōko Tawada</h2>
+        <h4 class="title">Yōko Tawada</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>13</b></li>
@@ -790,8 +807,8 @@
           <li><span>Wikipedia Pageviews</span><b>37.926</b></li>
           <li><span>Alter</span><b>66</b></li>
           <li><span>Geburtsjahr</span><b>1960</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>1</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Manfred Sause · CC BY-SA 3.0</span><span>commons.wikimedia.org/?curid=35101269</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -803,7 +820,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/27_auslander-rose.jpg" alt="Rose Ausländer">
         </div>
-        <h2 class="title">Rose Ausländer</h2>
+        <h4 class="title">Rose Ausländer</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>12</b></li>
@@ -812,8 +829,8 @@
           <li><span>Wikipedia Pageviews</span><b>157.764</b></li>
           <li><span>Alter</span><b>87</b></li>
           <li><span>Geburtsjahr</span><b>1901</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>3</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Nachlass Max Scherzer · Public domain</span><span>commons.wikimedia.org/?curid=139480775</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -825,7 +842,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/28_andreas-salome-lou.jpg" alt="Lou Andreas-Salomé">
         </div>
-        <h2 class="title">Lou Andreas-Salomé</h2>
+        <h4 class="title">Lou Andreas-Salomé</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>12</b></li>
@@ -834,8 +851,8 @@
           <li><span>Wikipedia Pageviews</span><b>504.868</b></li>
           <li><span>Alter</span><b>76</b></li>
           <li><span>Geburtsjahr</span><b>1861</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>2</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Hofatelier Elvira · Public domain</span><span>commons.wikimedia.org/?curid=84511314</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -847,7 +864,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/29_kaleko-mascha.jpg" alt="Mascha Kaléko">
         </div>
-        <h2 class="title">Mascha Kaléko</h2>
+        <h4 class="title">Mascha Kaléko</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>12</b></li>
@@ -856,8 +873,8 @@
           <li><span>Wikipedia Pageviews</span><b>839.550</b></li>
           <li><span>Alter</span><b>63</b></li>
           <li><span>Geburtsjahr</span><b>1912</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>2</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Fotoatelier Ullstein · Public domain</span><span>commons.wikimedia.org/?curid=181903918</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -869,7 +886,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/30_kaschnitz-marie-luise.jpg" alt="Marie Luise Kaschnitz">
         </div>
-        <h2 class="title">Marie Luise Kaschnitz</h2>
+        <h4 class="title">Marie Luise Kaschnitz</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>10</b></li>
@@ -878,8 +895,8 @@
           <li><span>Wikipedia Pageviews</span><b>139.914</b></li>
           <li><span>Alter</span><b>73</b></li>
           <li><span>Geburtsjahr</span><b>1901</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>3</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Willy Pragher · CC BY 3.0 de</span><span>commons.wikimedia.org/?curid=121876501</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -891,7 +908,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/31_le-fort-gertrud-von.jpg" alt="Gertrud von le Fort">
         </div>
-        <h2 class="title">Gertrud von le Fort</h2>
+        <h4 class="title">Gertrud von le Fort</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>10</b></li>
@@ -900,8 +917,8 @@
           <li><span>Wikipedia Pageviews</span><b>55.838</b></li>
           <li><span>Alter</span><b>95</b></li>
           <li><span>Geburtsjahr</span><b>1876</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>4</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Urheber:in unbekannt · Public domain</span><span>commons.wikimedia.org/?curid=50032020</span></p>
       </div>
 
       <div class="card deck-authors">
@@ -913,7 +930,7 @@
         <div class="photo">
           <img src="../../assets/img/deck2_authors/cards/32_schlegel-dorothea-von.jpg" alt="Dorothea Schlegel">
         </div>
-        <h2 class="title">Dorothea Schlegel</h2>
+        <h4 class="title">Dorothea Schlegel</h4>
         <hr>
         <ul class="stats">
           <li><span>Kanonizitätsscore</span><b>10</b></li>
@@ -922,8 +939,8 @@
           <li><span>Wikipedia Pageviews</span><b>55.006</b></li>
           <li><span>Alter</span><b>75</b></li>
           <li><span>Geburtsjahr</span><b>1764</b></li>
-          <li><span>Anzahl GND-Berufe</span><b>3</b></li>
         </ul>
+        <p class="card-credit"><span>Bild: Anton Graff · Public domain</span><span>commons.wikimedia.org/?curid=406498</span></p>
       </div>
 
 </div>
