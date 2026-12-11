@@ -41,8 +41,18 @@
   html{ scroll-behavior:smooth; }
   body{
     margin:0;
-    background:#e9e6df;
+    background:#fdecdc;
     font-family:'Trebuchet MS', Tahoma, sans-serif;
+  }
+  /* Seitenhintergrund: heller Pastellverlauf (Pfirsich -> Lila -> Hellblau), seit 2026-12-11
+     statt Beige #e9e6df. Als feststehende Ebene statt background-attachment:fixed, das
+     Safari auf iPhone/iPad ignoriert. */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background:linear-gradient(135deg,#fde8d4 0%,#fdecdc 45%,#f6edf6 75%,#e8f0fb 100%);
   }
 
   /* ---- Sticky-Navigation: oben (schmale Screens) ---- */
@@ -55,7 +65,7 @@
     justify-content:center;
     gap:0.4rem;
     height:var(--nav-h);
-    background:rgba(233,230,223,0.92);
+    background:rgba(255,255,255,0.7);
     backdrop-filter:blur(6px);
     border-bottom:1px solid #d8d3c4;
   }
@@ -278,7 +288,7 @@
     aspect-ratio:57 / 89;
     display:flex;
     flex-direction:column;
-    background:#f8f6f1;
+    background:#ffffff;
     border-radius:16px;
     border:1px solid #e7e2d6;
     padding:9px 10px 8px;
@@ -319,7 +329,7 @@
   .card-back{
     position:absolute;
     inset:0;
-    background:#f8f6f1;
+    background:#ffffff;
     border-radius:16px;
     border:1px solid #e7e2d6;
     box-shadow:
