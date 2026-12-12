@@ -41,7 +41,7 @@
   html{ scroll-behavior:smooth; }
   body{
     margin:0;
-    background:#fdecdc;
+    background:#e8f0fb;  /* = unteres Ende des Verlaufs (sichtbar nur beim Ueberscrollen am Handy) */
     font-family:'Trebuchet MS', Tahoma, sans-serif;
   }
   /* Seitenhintergrund: heller Pastellverlauf (Pfirsich -> Lila -> Hellblau), seit 2026-12-11
@@ -50,7 +50,13 @@
   body::before{
     content:"";
     position:fixed;
-    inset:0;
+    top:0;
+    left:0;
+    right:0;
+    /* so hoch wie der groesste Viewport: am Handy waechst der sichtbare Bereich, wenn die
+       Adressleiste beim Scrollen verschwindet - sonst schaut unten die Grundfarbe hervor */
+    height:100vh;
+    height:100lvh;
     z-index:-1;
     background:linear-gradient(135deg,#fde8d4 0%,#fdecdc 45%,#f6edf6 75%,#e8f0fb 100%);
   }
@@ -762,7 +768,7 @@
      Die Regeln stehen deshalb zweimal da: bei Aenderungen BEIDE Bloecke anpassen. */
   @media (prefers-color-scheme: dark){
     html:not([data-theme="light"]){ color-scheme:dark; --light:#f3ece2; --light-soft:#cfc7bb; --line:#4a4356; }
-    html:not([data-theme="light"]) body{ background:#221b28; }
+    html:not([data-theme="light"]) body{ background:#16233a; }
     html:not([data-theme="light"]) body::before{ background:linear-gradient(135deg,#2e1f1b 0%,#2c1c27 40%,#231d35 72%,#16233a 100%); }
     html:not([data-theme="light"]) .site-nav{ background:rgba(30,24,38,0.8); border-bottom-color:var(--line); }
     html:not([data-theme="light"]) .site-nav a{ color:var(--light); }
@@ -789,7 +795,7 @@
     html:not([data-theme="light"]) .theme-toggle .when-dark{ display:inline; }
   }
   html[data-theme="dark"]{ color-scheme:dark; --light:#f3ece2; --light-soft:#cfc7bb; --line:#4a4356; }
-  html[data-theme="dark"] body{ background:#221b28; }
+  html[data-theme="dark"] body{ background:#16233a; }
   html[data-theme="dark"] body::before{ background:linear-gradient(135deg,#2e1f1b 0%,#2c1c27 40%,#231d35 72%,#16233a 100%); }
   html[data-theme="dark"] .site-nav{ background:rgba(30,24,38,0.8); border-bottom-color:var(--line); }
   html[data-theme="dark"] .site-nav a{ color:var(--light); }
@@ -814,6 +820,54 @@
   html[data-theme="dark"] .theme-toggle{ color:var(--light); }
   html[data-theme="dark"] .theme-toggle .when-light{ display:none; }
   html[data-theme="dark"] .theme-toggle .when-dark{ display:inline; }
+
+  /* ---------- Spielanleitung als Schriftrolle ---------- */
+  .rolle{
+    position:relative;
+    width:min(380px, 86vw);
+    margin:1.6rem auto 0.6rem;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .rolle:focus-visible{ outline:2px solid var(--logo-c2); outline-offset:8px; border-radius:6px; }
+  .rolle-papier{
+    position:relative;
+    max-height:230px;                 /* zu Beginn nur der obere Teil */
+    overflow:hidden;
+    background:#fff;
+    box-shadow:0 10px 26px rgba(0,0,0,0.16), 0 2px 5px rgba(0,0,0,0.08);
+    transition:max-height 1.4s cubic-bezier(.45,.05,.25,1);
+  }
+  .rolle-papier img{ display:block; width:100%; height:auto; }
+  /* Papier wölbt sich unten zur Rolle hin */
+  .rolle-papier::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:0; height:26px;
+    background:linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.10));
+    transition:opacity .6s;
+  }
+  .rolle.offen .rolle-papier::after{ opacity:0; }
+  .rolle-stab{
+    position:relative;
+    left:-4%;
+    width:108%;
+    height:22px;
+    border-radius:11px;
+    background:linear-gradient(to bottom, #d9d6d0 0%, #ffffff 30%, #ece9e3 60%, #b9b5ad 100%);
+    box-shadow:0 4px 10px rgba(0,0,0,0.20);
+    z-index:2;
+  }
+  .rolle-stab-oben{ height:14px; border-radius:7px; margin-bottom:-4px; }
+  .rolle-stab-unten{
+    margin-top:-6px;
+    transition:height 1.4s cubic-bezier(.45,.05,.25,1), margin-top 1.4s cubic-bezier(.45,.05,.25,1);
+  }
+  /* eingerollt: unten eine dicke Papierrolle, aufgerollt nur noch ein schmaler Stab */
+  .rolle:not(.offen) .rolle-stab-unten{ height:30px; border-radius:15px; }
+  .rolle-download{ display:table; margin:1.8rem auto 0; }
+  @media (prefers-reduced-motion: reduce){
+    .rolle-papier, .rolle-stab-unten{ transition:none; }
+  }
 </style>
 <script>
 /* Hell/Dunkel: gespeicherte Wahl sofort setzen (sonst blitzt kurz das andere Design auf) */
@@ -960,7 +1014,15 @@ try{ var t = localStorage.getItem('kq-theme');
 
 <section class="content-section" id="spielanleitung">
   <h2>Spielanleitung</h2>
-  <a class="deck-button" href="#" download>Anleitung herunterladen</a>
+  <div class="rolle" role="button" tabindex="0" aria-expanded="false" aria-controls="rolle-papier"
+       aria-label="Spielanleitung aufrollen">
+    <div class="rolle-stab rolle-stab-oben" aria-hidden="true"></div>
+    <div class="rolle-papier" id="rolle-papier">
+      <img src="assets/spielanleitung-rolle.png" alt="Spielanleitung des Kanon-Quartetts: Vorbereitung, Regeln, die Kategorien, Fragen zum Grübeln und Hintergrund">
+    </div>
+    <div class="rolle-stab rolle-stab-unten" aria-hidden="true"></div>
+  </div>
+  <a class="deck-button rolle-download" href="downloads/kanon-quartett-spielanleitung.pdf" download>Spielanleitung herunterladen</a>
 </section>
 
 <hr class="section-rule">
@@ -3636,5 +3698,27 @@ document.querySelectorAll('.js-mail').forEach(function(el){
 })();
 </script>
 
+
+<script>
+/* Spielanleitung: Schriftrolle auf- und zurollen */
+(function () {
+  var rolle = document.querySelector('.rolle');
+  if (!rolle) return;
+  var papier = rolle.querySelector('.rolle-papier');
+  var zu = getComputedStyle(papier).maxHeight;
+  function toggle() {
+    var offen = !rolle.classList.contains('offen');
+    rolle.classList.toggle('offen', offen);
+    papier.style.maxHeight = offen ? papier.scrollHeight + 'px' : zu;
+    rolle.setAttribute('aria-expanded', offen ? 'true' : 'false');
+    rolle.setAttribute('aria-label', offen ? 'Spielanleitung zurollen' : 'Spielanleitung aufrollen');
+    if (!offen) rolle.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  rolle.addEventListener('click', toggle);
+  rolle.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+})();
+</script>
 </body>
 </html>
