@@ -424,19 +424,32 @@
     object-fit:cover;
     display:block;
   }
+  /* no free portrait: the author's initials in the accent colour, with a short note */
   .photo-placeholder{
+    position:relative;
     width:100%;
     aspect-ratio:1000 / 648;
     display:flex;
     align-items:center;
     justify-content:center;
     background:var(--rule);
-    color:var(--ink-soft);
-    font-family:'Titan One', cursive;
-    font-size:0.6rem;
-    text-transform:uppercase;
-    letter-spacing:0.02em;
+  }
+  .photo-placeholder .initials{
+    font-family:'Trebuchet MS', Tahoma, sans-serif;
+    font-weight:400;
+    font-size:2.6rem;
+    line-height:1;
+    letter-spacing:0.08em;
+    color:var(--accent);
+  }
+  .photo-placeholder .note{
+    position:absolute;
+    left:0; right:0; bottom:4px;
     text-align:center;
+    font-family:'Trebuchet MS', Tahoma, sans-serif;
+    font-size:0.42rem;
+    letter-spacing:0.01em;
+    color:var(--ink-soft);
   }
 
   .title{
@@ -1253,7 +1266,7 @@ try{ var t = localStorage.getItem('kq-theme');
           <div class="category-bar">Eine andere Top 32</div>
         </div>
         <div class="photo">
-          <div class="photo-placeholder">Bild folgt</div>
+          <div class="photo-placeholder"><span class="initials">MF</span><span class="note">Kein frei lizenziertes Porträt verfügbar</span></div>
         </div>
         <h4 class="title">Marieluise Fleißer</h4>
         <hr>
@@ -1274,7 +1287,7 @@ try{ var t = localStorage.getItem('kq-theme');
           <div class="category-bar">Eine andere Top 32</div>
         </div>
         <div class="photo">
-          <div class="photo-placeholder">Bild folgt</div>
+          <div class="photo-placeholder"><span class="initials">IA</span><span class="note">Kein frei lizenziertes Porträt verfügbar</span></div>
         </div>
         <h4 class="title">Ilse Aichinger</h4>
         <hr>
@@ -2891,7 +2904,7 @@ try{ var t = localStorage.getItem('kq-theme');
           <div class="category-bar">Das 20. Jahrhundert</div>
         </div>
         <div class="photo">
-          <div class="photo-placeholder">Bild folgt</div>
+          <div class="photo-placeholder"><span class="initials">WK</span><span class="note">Kein frei lizenziertes Porträt verfügbar</span></div>
         </div>
         <h4 class="title">Wolfgang Koeppen</h4>
         <hr>
@@ -2978,7 +2991,7 @@ try{ var t = localStorage.getItem('kq-theme');
           <div class="category-bar">Das 20. Jahrhundert</div>
         </div>
         <div class="photo">
-          <div class="photo-placeholder">Bild folgt</div>
+          <div class="photo-placeholder"><span class="initials">MF</span><span class="note">Kein frei lizenziertes Porträt verfügbar</span></div>
         </div>
         <h4 class="title">Marieluise Fleißer</h4>
         <hr>
@@ -2999,7 +3012,7 @@ try{ var t = localStorage.getItem('kq-theme');
           <div class="category-bar">Das 20. Jahrhundert</div>
         </div>
         <div class="photo">
-          <div class="photo-placeholder">Bild folgt</div>
+          <div class="photo-placeholder"><span class="initials">IA</span><span class="note">Kein frei lizenziertes Porträt verfügbar</span></div>
         </div>
         <h4 class="title">Ilse Aichinger</h4>
         <hr>
@@ -3108,7 +3121,7 @@ try{ var t = localStorage.getItem('kq-theme');
           <div class="category-bar">Das 20. Jahrhundert</div>
         </div>
         <div class="photo">
-          <div class="photo-placeholder">Bild folgt</div>
+          <div class="photo-placeholder"><span class="initials">AA</span><span class="note">Kein frei lizenziertes Porträt verfügbar</span></div>
         </div>
         <h4 class="title">Alfred Andersch</h4>
         <hr>
@@ -3151,7 +3164,7 @@ try{ var t = localStorage.getItem('kq-theme');
           <div class="category-bar">Das 20. Jahrhundert</div>
         </div>
         <div class="photo">
-          <div class="photo-placeholder">Bild folgt</div>
+          <div class="photo-placeholder"><span class="initials">WS</span><span class="note">Kein frei lizenziertes Porträt verfügbar</span></div>
         </div>
         <h4 class="title">W. G. Sebald</h4>
         <hr>
